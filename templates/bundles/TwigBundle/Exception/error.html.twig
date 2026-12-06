@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'erreur.autre.titre'|trans }}{% endblock %}
+
+{% block body %}
+    {% include 'bundles/TwigBundle/Exception/_erreur.html.twig' with {
+        'code': status_code,
+        'titre': 'erreur.autre.titre'|trans,
+        'message': 'erreur.autre.message'|trans
+    } %}
+{% endblock %}
