@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'reservation.titre'|trans }}{% endblock %}
+
+{% block body %}
+    <h1 class="mb-3">{{ 'reservation.titre'|trans }}</h1>
+
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>{{ 'reservation.evenement'|trans }}</th>
+                <th>{{ 'reservation.date_evenement'|trans }}</th>
+                <th>{{ 'reservation.places'|trans }}</th>
+                <th>{{ 'reservation.montant'|trans }}</th>
+                <th>{{ 'reservation.date_reservation'|trans }}</th>
+                <th>{{ 'reservation.etat'|trans }}</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reservation in reservations %}
+                <tr>
+                    <td><a href="{{ path('app_evenement_show', {'id': reservation.evenement.id}) }}">{{ reservation.evenement.titre }}</a></td>
+                    <td>{{ reservation.evenement.dateEvenement|date('d/m/Y H:i') }}</td>
+                    <td>{{ reservation.nbPlaces }}</td>
+                    <td>{{ reservation.montant|number_format(2, ',', ' ') }} €</td>
+                    <td>{{ reservation.dateReservation|date('d/m/Y H:i') }}</td>
+                    <td>
+                        {% if reservation.etat %}
+                            <span class="badge bg-success">{{ 'reservation.confirmee'|trans }}</span>
+                        {% else %}
+                            <span class="badge bg-danger">{{ 'reservation.annulee'|trans }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {# Bouton d'annulation : réservation active et événement non passé, protégé par un jeton CSRF #}
+                        {% if reservation.etat and not reservation.evenement.passe %}
+                            <form action="{{ path('app_reservation_annuler', {'id': reservation.id}) }}" method="POST" onsubmit="return confirm('{{ 'reservation.confirmer_annulation'|trans|e('js') }}');">
+                                <input type="hidden" name="csrf" value="{{ csrf_token('annuler' ~ reservation.id) }}">
+                                <button class="btn btn-sm btn-outline-danger">{{ 'reservation.annuler'|trans }}</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="7">{{ 'reservation.aucune'|trans }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -6,6 +6,10 @@
         <ul class="navbar-nav me-auto">
             <li class="nav-item"><a class="nav-link" href="{{ path('app_home') }}">{{ 'menu.accueil'|trans }}</a></li>
 
+            {% if is_granted('ROLE_USER') %}
+                <li class="nav-item"><a class="nav-link" href="{{ path('app_reservation_index') }}">{{ 'menu.mes_reservations'|trans }}</a></li>
+            {% endif %}
+
             {% if is_granted('ROLE_ADMIN') %}
                 <li class="nav-item"><a class="nav-link" href="{{ path('app_admin_evenement_index') }}">{{ 'menu.admin_evenements'|trans }}</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ path('app_admin_categorie_index') }}">{{ 'menu.admin_categories'|trans }}</a></li>

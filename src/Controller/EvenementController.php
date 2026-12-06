@@ -51,7 +51,7 @@ class EvenementController extends AbstractController
 
                 $this->addFlash('success', $translator->trans('flash.reservation.ajoutee'));
 
-                return $this->redirectToRoute('app_evenement_show', ['id' => $evenement->getId()]);
+                return $this->redirectToRoute('app_reservation_index');
             }
         }
 
