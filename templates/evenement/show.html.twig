@@ -40,6 +40,9 @@
                 <div class="d-flex gap-2 mt-3">
                     <a href="{{ path('app_admin_evenement_edit', {'id': evenement.id}) }}" class="btn btn-warning">{{ 'action.modifier'|trans }}</a>
                     {% include 'admin/evenement/_delete_form.html.twig' %}
+                    {% if is_granted('ROLE_SUPER_ADMIN') %}
+                        <a href="{{ path('app_super_admin_reservations', {'id': evenement.id}) }}" class="btn btn-info">{{ 'super_admin.voir_reservations'|trans }}</a>
+                    {% endif %}
                 </div>
             {% endif %}
 

@@ -15,6 +15,11 @@
                 <li class="nav-item"><a class="nav-link" href="{{ path('app_admin_evenement_index') }}">{{ 'menu.admin_evenements'|trans }}</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ path('app_admin_categorie_index') }}">{{ 'menu.admin_categories'|trans }}</a></li>
             {% endif %}
+
+            {% if is_granted('ROLE_SUPER_ADMIN') %}
+                <li class="nav-item"><a class="nav-link" href="{{ path('app_super_admin_complets') }}">{{ 'menu.complets'|trans }}</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ path('app_super_admin_inscrits') }}">{{ 'menu.inscrits'|trans }}</a></li>
+            {% endif %}
         </ul>
 
         <ul class="navbar-nav">

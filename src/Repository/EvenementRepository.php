@@ -38,4 +38,25 @@ class EvenementRepository extends ServiceEntityRepository
 
         return $qb->getQuery()->getResult();
     }
+
+    /**
+     * Requête personnalisée (createQuery / DQL) :
+     * événements complets, c'est-à-dire dont la somme des places
+     * des réservations non annulées atteint le nombre de places.
+     *
+     * @return Evenement[]
+     */
+    public function findComplets(): array
+    {
+        return $this->getEntityManager()
+            ->createQuery(
+                'SELECT e FROM App\Entity\Evenement e
+                 JOIN e.reservations r
+                 WHERE r.etat = true
+                 GROUP BY e.id
+                 HAVING SUM(r.nbPlaces) >= e.nbPlaces
+                 ORDER BY e.dateEvenement ASC'
+            )
+            ->getResult();
+    }
 }
