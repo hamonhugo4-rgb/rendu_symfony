@@ -1,0 +1,143 @@
+# English translations ("messages" domain)
+site:
+  nom: Ticketing
+  footer: Event ticketing - Symfony project
+
+menu:
+  accueil: Home
+  mes_reservations: My bookings
+  mon_compte: My account
+  admin_evenements: Manage events
+  admin_categories: Manage categories
+  complets: Sold-out events
+  inscrits: Today's sign-ups
+  connexion: Log in
+  inscription: Sign up
+  deconnexion: Log out
+
+action:
+  modifier: Edit
+  supprimer: Delete
+  retour: Back
+  confirmer_suppression: Do you really want to delete this item?
+
+accueil:
+  titre: Upcoming events
+  toutes: All categories
+  aucun: No upcoming events at the moment.
+
+evenement:
+  pas_affiche: No poster
+  passe: This event is over.
+  reserver: Book tickets
+  connexion_pour_reserver: Log in to book
+
+form:
+  nom: Last name
+  prenom: First name
+  email: Email
+  mot_de_passe: Password
+  titre: Title
+  description: Description
+  date_evenement: Date and time
+  lieu: Venue
+  nb_places: Number of seats
+  nb_places_reservees: Number of seats to book
+  prix: Price (€)
+  affiche: Poster (jpg, png, webp - 2 MB max)
+  categorie: Category
+  choisir_categorie: Choose a category
+  enregistrer: Save
+  reserver: Book
+  inscription: Sign up
+
+connexion:
+  titre: Log in
+  bouton: Log in
+  pas_de_compte: No account yet?
+
+inscription:
+  titre: Sign up
+  deja_compte: Already registered?
+
+compte:
+  titre: My account
+  inscrit_le: Member since %date%
+
+reservation:
+  titre: My bookings
+  evenement: Event
+  date_evenement: Event date
+  places: Seats
+  montant: Amount
+  date_reservation: Booked on
+  etat: Status
+  confirmee: Confirmed
+  annulee: Cancelled
+  annuler: Cancel
+  confirmer_annulation: Do you really want to cancel this booking?
+  aucune: You have no bookings.
+
+admin:
+  aucun_resultat: No results.
+  categories:
+    titre: Categories management
+    ajouter: Add a category
+    modifier: Edit category
+    nb_evenements: Number of events
+  evenements:
+    titre: Events management
+    ajouter: Add an event
+    modifier: Edit event
+    places: Remaining seats
+    affiche_actuelle: Current poster
+
+super_admin:
+  utilisateur: User
+  voir_reservations: Bookings
+  complets:
+    titre: Sold-out events
+  reservations:
+    titre: Event bookings
+  inscrits:
+    titre: Users registered today
+    heure: Registration time
+
+flash:
+  formulaire_invalide: The form contains errors.
+  csrf_invalide: Invalid security token, please try again.
+  upload_erreur: Error while uploading the poster.
+  inscription:
+    ok: Your account has been created, you can now log in.
+  compte:
+    modifie: Your profile has been updated.
+  categorie:
+    ajoutee: The category has been added.
+    modifiee: The category has been updated.
+    supprimee: The category has been deleted.
+    non_vide: A category that still contains events cannot be deleted.
+  evenement:
+    ajoute: The event has been added.
+    modifie: The event has been updated.
+    supprime: The event has been deleted.
+  reservation:
+    ajoutee: Your booking has been saved.
+    annulee: Your booking has been cancelled.
+    annulation_impossible: This booking cannot be cancelled.
+    evenement_passe: You cannot book a past event.
+    places_insuffisantes: There are not enough seats left for this booking.
+
+erreur:
+  retour_accueil: Back to home
+  403:
+    titre: Access denied
+    message: You are not allowed to access this page.
+  404:
+    titre: Page not found
+    message: The page you are looking for does not exist.
+  500:
+    titre: Server error
+    message: Something went wrong, please try again later.
+  autre:
+    titre: Error
+    message: An error occurred.

@@ -1,0 +1,12 @@
+{# Changement de langue : on régénère la page courante avec l'autre langue #}
+{% set route = app.request.attributes.get('_route') %}
+{% set params = app.request.attributes.get('_route_params')|default({}) %}
+{% for langue in ['fr', 'en'] %}
+    <li class="nav-item">
+        {% if route %}
+            <a class="nav-link {{ app.request.locale == langue ? 'active fw-bold' }}" href="{{ path(route, params|merge({'_locale': langue})) }}">{{ langue|upper }}</a>
+        {% else %}
+            <a class="nav-link" href="{{ path('app_home', {'_locale': langue}) }}">{{ langue|upper }}</a>
+        {% endif %}
+    </li>
+{% endfor %}

@@ -1,0 +1,13 @@
+{# Carte d'un événement (affiche, titre, date, lieu, prix, catégorie) #}
+<div class="card h-100">
+    {% include 'evenement/_affiche.html.twig' with {'evenement': evenement, 'classe': 'card-img-top'} %}
+    <div class="card-body">
+        <span class="badge bg-secondary">{{ evenement.categorie.nom }}</span>
+        <h2 class="h5 card-title mt-2">
+            {{ evenement.titre }}
+        </h2>
+        <p class="card-text mb-1">📅 {{ evenement.dateEvenement|date('d/m/Y H:i') }}</p>
+        <p class="card-text mb-1">📍 {{ evenement.lieu }}</p>
+        <p class="card-text fw-bold">{{ evenement.prix|number_format(2, ',', ' ') }} €</p>
+    </div>
+</div>

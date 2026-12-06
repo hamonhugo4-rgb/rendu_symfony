@@ -1,0 +1,15 @@
+{# Menu principal : les liens s'adaptent au rôle de l'internaute #}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="{{ path('app_home') }}">🎟️ {{ 'site.nom'|trans }}</a>
+
+        <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="{{ path('app_home') }}">{{ 'menu.accueil'|trans }}</a></li>
+        </ul>
+
+        <ul class="navbar-nav">
+
+            {% include '_partials/_langues.html.twig' %}
+        </ul>
+    </div>
+</nav>

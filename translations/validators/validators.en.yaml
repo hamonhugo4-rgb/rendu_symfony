@@ -1,0 +1,19 @@
+# Form error messages (Assert constraints)
+champ:
+  obligatoire: This field is required.
+  trop_long: This field cannot be longer than {{ limit }} characters.
+  positif: This value must be greater than 0.
+  positif_ou_zero: This value must be positive or zero.
+categorie:
+  nom:
+    unique: This category already exists.
+utilisateur:
+  email:
+    unique: An account already exists with this email.
+    invalide: This email is not valid.
+  mot_de_passe:
+    trop_court: The password must be at least {{ limit }} characters long.
+evenement:
+  affiche:
+    trop_lourde: The poster is too large ({{ size }} {{ suffix }}), the maximum is {{ limit }} {{ suffix }}.
+    type_invalide: Please upload a valid image (jpg, png, webp).

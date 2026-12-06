@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'accueil.titre'|trans }}{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">{{ 'accueil.titre'|trans }}</h1>
+
+    {# Filtre par catégorie #}
+    <div class="mb-4">
+        <a href="{{ path('app_home') }}" class="btn btn-sm {{ categorieSelectionnee is null ? 'btn-dark' : 'btn-outline-dark' }}">{{ 'accueil.toutes'|trans }}</a>
+        {% for categorie in categories %}
+            <a href="{{ path('app_home', {'categorie': categorie.id}) }}" class="btn btn-sm {{ categorieSelectionnee and categorieSelectionnee.id == categorie.id ? 'btn-dark' : 'btn-outline-dark' }}">{{ categorie.nom }}</a>
+        {% endfor %}
+    </div>
+
+    <div class="row">
+        {% for evenement in evenements %}
+            <div class="col-md-4 mb-4">
+                {% include 'evenement/_carte.html.twig' with {'evenement': evenement} %}
+            </div>
+        {% else %}
+            <p>{{ 'accueil.aucun'|trans }}</p>
+        {% endfor %}
+    </div>
+{% endblock %}

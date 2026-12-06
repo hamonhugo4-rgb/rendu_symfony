@@ -1,5 +1,7 @@
 twig:
     file_name_pattern: '*.twig'
+    # Thème de formulaire personnalisé (basé sur le thème Bootstrap 5 de Symfony)
+    form_themes: ['form/layout.html.twig']
 
 when@test:
     twig:

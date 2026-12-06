@@ -1,0 +1,8 @@
+# Traductions conditionnées (format ICU)
+evenement:
+  places_restantes: >-
+    {nb, plural,
+      =0    {Complet : plus aucune place disponible}
+      =1    {Il reste 1 place}
+      other {Il reste # places}
+    }

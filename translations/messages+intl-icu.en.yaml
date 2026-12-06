@@ -1,0 +1,8 @@
+# Conditional translations (ICU format)
+evenement:
+  places_restantes: >-
+    {nb, plural,
+      =0    {Sold out: no seats left}
+      =1    {1 seat left}
+      other {# seats left}
+    }

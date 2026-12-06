@@ -1,0 +1,19 @@
+# Messages d'erreurs des formulaires (contraintes Assert)
+champ:
+  obligatoire: Ce champ est obligatoire.
+  trop_long: Ce champ ne doit pas dépasser {{ limit }} caractères.
+  positif: Cette valeur doit être supérieure à 0.
+  positif_ou_zero: Cette valeur doit être positive ou nulle.
+categorie:
+  nom:
+    unique: Cette catégorie existe déjà.
+utilisateur:
+  email:
+    unique: Un compte existe déjà avec cet email.
+    invalide: Cet email n'est pas valide.
+  mot_de_passe:
+    trop_court: Le mot de passe doit contenir au moins {{ limit }} caractères.
+evenement:
+  affiche:
+    trop_lourde: L'affiche est trop lourde ({{ size }} {{ suffix }}), le maximum est {{ limit }} {{ suffix }}.
+    type_invalide: Veuillez envoyer une image valide (jpg, png, webp).

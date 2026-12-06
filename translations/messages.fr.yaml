@@ -1,0 +1,143 @@
+# Traductions françaises (domaine "messages")
+site:
+  nom: Billetterie
+  footer: Billetterie d'événements - projet Symfony
+
+menu:
+  accueil: Accueil
+  mes_reservations: Mes réservations
+  mon_compte: Mon compte
+  admin_evenements: Gérer les événements
+  admin_categories: Gérer les catégories
+  complets: Événements complets
+  inscrits: Inscrits du jour
+  connexion: Connexion
+  inscription: Inscription
+  deconnexion: Déconnexion
+
+action:
+  modifier: Modifier
+  supprimer: Supprimer
+  retour: Retour
+  confirmer_suppression: Voulez-vous vraiment supprimer cet élément ?
+
+accueil:
+  titre: Événements à venir
+  toutes: Toutes les catégories
+  aucun: Aucun événement à venir pour le moment.
+
+evenement:
+  pas_affiche: Pas d'affiche
+  passe: Cet événement est terminé.
+  reserver: Réserver des places
+  connexion_pour_reserver: Connectez-vous pour réserver
+
+form:
+  nom: Nom
+  prenom: Prénom
+  email: Email
+  mot_de_passe: Mot de passe
+  titre: Titre
+  description: Description
+  date_evenement: Date et heure
+  lieu: Lieu
+  nb_places: Nombre de places
+  nb_places_reservees: Nombre de places à réserver
+  prix: Prix (€)
+  affiche: Affiche (jpg, png, webp - 2 Mo max)
+  categorie: Catégorie
+  choisir_categorie: Choisir une catégorie
+  enregistrer: Enregistrer
+  reserver: Réserver
+  inscription: S'inscrire
+
+connexion:
+  titre: Connexion
+  bouton: Se connecter
+  pas_de_compte: Pas encore de compte ?
+
+inscription:
+  titre: Inscription
+  deja_compte: Déjà inscrit ?
+
+compte:
+  titre: Mon compte
+  inscrit_le: Inscrit depuis le %date%
+
+reservation:
+  titre: Mes réservations
+  evenement: Événement
+  date_evenement: Date de l'événement
+  places: Places
+  montant: Montant
+  date_reservation: Réservé le
+  etat: État
+  confirmee: Confirmée
+  annulee: Annulée
+  annuler: Annuler
+  confirmer_annulation: Voulez-vous vraiment annuler cette réservation ?
+  aucune: Vous n'avez aucune réservation.
+
+admin:
+  aucun_resultat: Aucun résultat.
+  categories:
+    titre: Gestion des catégories
+    ajouter: Ajouter une catégorie
+    modifier: Modifier la catégorie
+    nb_evenements: Nombre d'événements
+  evenements:
+    titre: Gestion des événements
+    ajouter: Ajouter un événement
+    modifier: Modifier l'événement
+    places: Places restantes
+    affiche_actuelle: Affiche actuelle
+
+super_admin:
+  utilisateur: Utilisateur
+  voir_reservations: Réservations
+  complets:
+    titre: Événements complets
+  reservations:
+    titre: Réservations de l'événement
+  inscrits:
+    titre: Utilisateurs inscrits aujourd'hui
+    heure: Heure d'inscription
+
+flash:
+  formulaire_invalide: Le formulaire contient des erreurs.
+  csrf_invalide: Jeton de sécurité invalide, veuillez réessayer.
+  upload_erreur: Erreur lors de l'envoi de l'affiche.
+  inscription:
+    ok: Votre compte a bien été créé, vous pouvez vous connecter.
+  compte:
+    modifie: Votre profil a bien été modifié.
+  categorie:
+    ajoutee: La catégorie a bien été ajoutée.
+    modifiee: La catégorie a bien été modifiée.
+    supprimee: La catégorie a bien été supprimée.
+    non_vide: Impossible de supprimer une catégorie qui contient des événements.
+  evenement:
+    ajoute: L'événement a bien été ajouté.
+    modifie: L'événement a bien été modifié.
+    supprime: L'événement a bien été supprimé.
+  reservation:
+    ajoutee: Votre réservation a bien été enregistrée.
+    annulee: Votre réservation a bien été annulée.
+    annulation_impossible: Cette réservation ne peut pas être annulée.
+    evenement_passe: Impossible de réserver un événement passé.
+    places_insuffisantes: Il ne reste pas assez de places pour cette réservation.
+
+erreur:
+  retour_accueil: Retour à l'accueil
+  403:
+    titre: Accès refusé
+    message: Vous n'avez pas les droits pour accéder à cette page.
+  404:
+    titre: Page introuvable
+    message: La page que vous cherchez n'existe pas.
+  500:
+    titre: Erreur serveur
+    message: Une erreur est survenue, veuillez réessayer plus tard.
+  autre:
+    titre: Erreur
+    message: Une erreur est survenue.
