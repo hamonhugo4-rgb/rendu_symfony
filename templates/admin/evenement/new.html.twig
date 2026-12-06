@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'admin.evenements.ajouter'|trans }}{% endblock %}
+
+{% block body %}
+    <h1 class="mb-3">{{ 'admin.evenements.ajouter'|trans }}</h1>
+
+    {{ form(form) }}
+
+    <a href="{{ path('app_admin_evenement_index') }}">&larr; {{ 'action.retour'|trans }}</a>
+{% endblock %}

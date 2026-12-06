@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'admin.evenements.titre'|trans }}{% endblock %}
+
+{% block body %}
+    <h1 class="mb-3">{{ 'admin.evenements.titre'|trans }}</h1>
+
+    <p><a href="{{ path('app_admin_evenement_new') }}" class="btn btn-success">{{ 'admin.evenements.ajouter'|trans }}</a></p>
+
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>{{ 'form.titre'|trans }}</th>
+                <th>{{ 'form.date_evenement'|trans }}</th>
+                <th>{{ 'form.categorie'|trans }}</th>
+                <th>{{ 'admin.evenements.places'|trans }}</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for evenement in evenements %}
+            <tr>
+                <td>{{ evenement.titre }}</td>
+                <td>{{ evenement.dateEvenement|date('d/m/Y H:i') }}</td>
+                <td>{{ evenement.categorie.nom }}</td>
+                <td>{{ evenement.placesRestantes }} / {{ evenement.nbPlaces }}</td>
+                <td class="d-flex gap-2">
+                    <a href="{{ path('app_admin_evenement_edit', {'id': evenement.id}) }}" class="btn btn-sm btn-warning">{{ 'action.modifier'|trans }}</a>
+                    {% include 'admin/evenement/_delete_form.html.twig' %}
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5">{{ 'admin.aucun_resultat'|trans }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
