@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'admin.categories.modifier'|trans }}{% endblock %}
+
+{% block body %}
+    <h1 class="mb-3">{{ 'admin.categories.modifier'|trans }} : {{ categorie.nom }}</h1>
+
+    {{ form(form) }}
+
+    <div class="d-flex gap-3 align-items-center">
+        <a href="{{ path('app_admin_categorie_index') }}">&larr; {{ 'action.retour'|trans }}</a>
+        {% include 'admin/categorie/_delete_form.html.twig' %}
+    </div>
+{% endblock %}

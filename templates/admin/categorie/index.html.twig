@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'admin.categories.titre'|trans }}{% endblock %}
+
+{% block body %}
+    <h1 class="mb-3">{{ 'admin.categories.titre'|trans }}</h1>
+
+    <p><a href="{{ path('app_admin_categorie_new') }}" class="btn btn-success">{{ 'admin.categories.ajouter'|trans }}</a></p>
+
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>{{ 'form.nom'|trans }}</th>
+                <th>{{ 'admin.categories.nb_evenements'|trans }}</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for categorie in categories %}
+            <tr>
+                <td>{{ categorie.nom }}</td>
+                <td>{{ categorie.evenements|length }}</td>
+                <td class="d-flex gap-2">
+                    <a href="{{ path('app_admin_categorie_edit', {'id': categorie.id}) }}" class="btn btn-sm btn-warning">{{ 'action.modifier'|trans }}</a>
+                    {% include 'admin/categorie/_delete_form.html.twig' %}
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="3">{{ 'admin.aucun_resultat'|trans }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
