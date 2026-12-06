@@ -8,6 +8,7 @@
 
             {% if is_granted('ROLE_USER') %}
                 <li class="nav-item"><a class="nav-link" href="{{ path('app_reservation_index') }}">{{ 'menu.mes_reservations'|trans }}</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ path('app_compte') }}">{{ 'menu.mon_compte'|trans }}</a></li>
             {% endif %}
 
             {% if is_granted('ROLE_ADMIN') %}
