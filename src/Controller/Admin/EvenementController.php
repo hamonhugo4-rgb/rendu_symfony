@@ -57,7 +57,7 @@ class EvenementController extends AbstractController
 
             $this->addFlash('success', $translator->trans('flash.evenement.ajoute'));
 
-            return $this->redirectToRoute('app_admin_evenement_index');
+            return $this->redirectToRoute('app_evenement_show', ['id' => $evenement->getId()]);
         } elseif ($form->isSubmitted()) {
             $this->addFlash('danger', $translator->trans('flash.formulaire_invalide'));
         }
@@ -98,7 +98,7 @@ class EvenementController extends AbstractController
 
             $this->addFlash('success', $translator->trans('flash.evenement.modifie'));
 
-            return $this->redirectToRoute('app_admin_evenement_index');
+            return $this->redirectToRoute('app_evenement_show', ['id' => $evenement->getId()]);
         } elseif ($form->isSubmitted()) {
             $this->addFlash('danger', $translator->trans('flash.formulaire_invalide'));
         }
