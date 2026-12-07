@@ -5,7 +5,6 @@ Plateforme de réservation d'événements (concerts, conférences, spectacles, a
 ## Membres
 
 - Hugo
-- *(binôme : à compléter)*
 
 ## Fonctionnalités
 
